@@ -10,6 +10,11 @@
 #
 # `args` must start with -y and end with the `mcp` subcommand. What sits between
 # them is the engine spec: `rea-agents@latest` follows every release, or pin it.
+# `@latest` is deliberate — the engine is whatever npm serves when this row
+# starts, so a new REA release arrives on the next switch-on that re-syncs tools
+# (a running child keeps the version it started with until the row is disposed).
+# That is also why the tool count and its context cost are not pinned here: at
+# rea-agents 6.10.1 it is 263 tools and roughly 80K tokens of tool definitions.
 # Note that `npx` needs Node ^22.23.4 || ^24.22.1 || >=26.12.1 once the engine is
 # 6.8.0 or newer; on an older runtime the server prints the requirement and exits
 # with no tools registered.
@@ -19,7 +24,7 @@
 #       serverName: rea
 #       transport: stdio
 #       command: npx
-#       args: ["-y", "rea-agents@6.9.0", "mcp"]   # pin a version instead of @latest
+#       args: ["-y", "rea-agents@6.10.1", "mcp"]  # pin a version instead of @latest
 #       toolCallTimeoutMs: 600000                 # long decompilation calls
 #       failOnStartupError: false
 - insert:

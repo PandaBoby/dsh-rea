@@ -48,8 +48,8 @@
       <text x="872" y="124" font-size="15" fill="#7f9dc4">3 · 命名空间 / namespace</text>
       <text x="872" y="166" font-size="26" font-weight="bold" fill="#ffffff">mcp__rea__*</text>
       <rect x="872" y="188" width="292" height="42" rx="10" fill="#0a1626" stroke="#27476c"/>
-      <text x="888" y="215" font-size="13.5" fill="#9dc2ff" font-family="Menlo, monospace">255 tools · 6 prompts</text>
-      <text x="872" y="258" font-size="14" fill="#6f8db4">from rea-agents 6.9.0</text>
+      <text x="888" y="215" font-size="13.5" fill="#9dc2ff" font-family="Menlo, monospace">263 tools · 6 prompts</text>
+      <text x="872" y="258" font-size="14" fill="#6f8db4">from rea-agents@latest</text>
     </g>
 
     <g>
@@ -63,7 +63,7 @@
       <rect x="584" y="308" width="612" height="88" rx="14" fill="#1c1730" stroke="#6d55a8"/>
       <circle cx="618" cy="352" r="7" fill="#b39bfb"/>
       <text x="640" y="346" font-size="17" fill="#e2d9ff">Switch on</text>
-      <text x="640" y="372" font-size="15" fill="#b6a6e8" font-family="Menlo, monospace">255 tool schemas ≈ 200K+ tokens in every request</text>
+      <text x="640" y="372" font-size="15" fill="#b6a6e8" font-family="Menlo, monospace">263 tool schemas ≈ 80K tokens in every request</text>
     </g>
   </g>
 </svg>

@@ -2,11 +2,11 @@
 
 [中文](./README.zh.md) · **English**
 
-<img src="./docs/assets/banner.png" width="880" alt="dsh-rea — 255 reverse-engineering tools behind one switch" />
+<img src="./docs/assets/banner.png" width="880" alt="dsh-rea — 263 reverse-engineering tools behind one switch" />
 
 # dsh-rea
 
-### 255 reverse-engineering tools behind one switch.
+### 263 reverse-engineering tools behind one switch.
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin bundle that mounts the
 **REA (Reverse Engineer Anything)** MCP server as the `rea` tool namespace — on while you are
@@ -16,18 +16,18 @@ investigating, off the moment you are done.
 [![npm](https://img.shields.io/npm/v/@panda-boby%2Fdsh-rea?color=cb3837&label=npm)](https://www.npmjs.com/package/@panda-boby/dsh-rea)
 ![node](https://img.shields.io/badge/node-%5E22.23.4%20%7C%7C%20%5E24.22.1%20%7C%7C%20%3E%3D26.12.1-informational)
 ![validate](https://github.com/PandaBoby/dsh-rea/actions/workflows/validate.yml/badge.svg)
-[![engine](https://img.shields.io/badge/engine-rea--agents%406.9.0-5c4ee5)](https://www.npmjs.com/package/rea-agents)
+[![engine](https://img.shields.io/badge/engine-rea--agents%40latest-5c4ee5)](https://www.npmjs.com/package/rea-agents)
 
-[Quick start](#quick-start) · [Cost](#cost) · [Why a bundle](#why-a-bundle) · [Requirements](#requirements) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Development](#development)
+[Quick start](#quick-start) · [Cost](#cost) · [Staying on the newest engine](#staying-on-the-newest-engine) · [Why a bundle](#why-a-bundle) · [Requirements](#requirements) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Development](#development)
 
 <code>dsh plugin --profile desktop add @panda-boby/dsh-rea</code>
 
 </div>
 
 > [!IMPORTANT]
-> While the switch is on, all 255 REA tool schemas travel in **every** request — roughly 200K+
-> tokens of context at `rea-agents@6.9.0`. That is the whole point of the switch: turn it off when
-> the investigation ends.
+> While the switch is on, all 263 REA tool schemas travel in **every** request — roughly 80K tokens
+> of context at `rea-agents@6.10.1`. That is the whole point of the switch: turn it off when the
+> investigation ends.
 
 **What it is** — one MCP bridge row, packaged so the Plugins page can show it as a card.
 **What it is not** — no analysis engine, no tool implementation, no model code. Every REA tool comes
@@ -39,7 +39,7 @@ from the `rea-agents` npm package at run time.
 
 Three artefacts, one chain: the Plugins page carries the **dsh-rea** card, the card composes the
 **rea-mcp** bridge row, and the row is what brings the **`rea`** namespace into a session — with
-255 tool schemas attached while it is on, and none while it is off.
+263 tool schemas attached while it is on, and none while it is off.
 
 ## Quick start
 
@@ -72,12 +72,16 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-rea
 ### 2. Make sure the engine can start
 
 ```sh
-npx -y rea-agents@latest --version   # prints 6.9.0 or newer on a supported runtime
+npx -y rea-agents@latest --version   # prints 6.10.1 or newer on a supported runtime
 ```
 
 The engine is not downloaded at install time: the bridge runs `npx -y rea-agents@latest mcp`, so the
 first tool sync after the switch is on fetches the newest release and caches it. If this command
 fails, see [Requirements](#requirements).
+
+You do not have to track REA releases yourself, either: the bridge asks for `@latest`, so every
+switch-on after a REA release picks the new engine up. See
+[Staying on the newest engine](#staying-on-the-newest-engine).
 
 ### 3. Ask for something
 
@@ -96,16 +100,45 @@ The `rea` namespace is expensive because its schemas are sent with every request
 | State | Tools sent | Tool-definition context |
 | --- | --- | --- |
 | dsh-rea off | built-in tools only | ~2K–8K tokens |
-| dsh-rea on | built-in + 255 | **~200K+ tokens** |
+| dsh-rea on | built-in + 263 | **~80K tokens** |
 
-Measured against `rea-agents@6.5.0` on a 1M-token window: the schemas serialize to ~790 KB, which
-the harness prices at ~207K tokens, roughly 20% of the window. The figure moves with the REA release:
-at 6.9.0 the same list holds 255 tools and its raw `tools/list` JSON weighs 4.44 MB, against 207
-tools and 2.94 MB at 6.5.0.
+Measured from the engine's `tools/list` response, priced the way the harness prices it
+(`ceil(characters / 4)`): 263 tools at `rea-agents@6.10.1` serialize to ~319K characters, about 80K
+tokens. The figure moves with the REA release — 6.9.0 priced at ~82K and 6.5.0 at ~199K for its 207
+tools.
+
+Do not price the raw `tools/list` response by size: at 6.9.0 it is 4.44 MB, but 4.09 MB of that is
+per-tool `outputSchema`, which the harness does not forward to the model. Only `name`, `description`
+and `parameters` travel, which is why the same release prices at 0.31 MB of characters. An earlier
+version of this README priced the raw response and reported ~200K tokens for 6.9.0; that number
+belongs to 6.5.0, and the current engine costs about 40% of it.
 
 To measure it yourself, the context gauge above the composer splits usage into system prompt, tool
 definitions and messages: compare the tool-definition line with the switch on and off. Or read the
 newest `request/header` in `~/.dsh/sessions/` and count the `mcp__rea__*` entries.
+
+## Staying on the newest engine
+
+This package pins nothing. [`cordis.patch.yml`](./cordis.patch.yml) launches `npx -y
+rea-agents@latest mcp`, so the engine is whatever npm serves as `latest` at the moment the bridge
+starts — not at install time, and not when this package was published.
+
+That means an update reaches you on the **next switch-on that re-syncs the tools**: turn dsh-rea off
+and on again, or restart the harness with the switch already on. A child process that is already
+running keeps the engine it started with until the row is disposed, so toggling the switch is what
+actually moves an open session onto a newer release. With HMR on (the Desktop and Web default) no
+restart is needed.
+
+The npx cache is keyed per spec, so `@latest` re-queries the registry each time and a new release
+needs no cache clearing. Rather than trust the version printed in this README, ask npm what `latest`
+resolves to now:
+
+```sh
+npx -y rea-agents@latest --version
+```
+
+Pin a version in `args` when you need the tool list to stop moving; see
+[Configuration](#configuration).
 
 ## Why a bundle
 
@@ -135,7 +168,7 @@ make startup failures loud:
     serverName: rea
     transport: stdio
     command: npx
-    args: ["-y", "rea-agents@6.9.0", "mcp"]
+    args: ["-y", "rea-agents@6.10.1", "mcp"]
     toolCallTimeoutMs: 600000
     failOnStartupError: false
 ```
@@ -159,6 +192,7 @@ want to keep.
 | Namespace exists, zero tools | The engine refused to start — usually an unsupported Node, or `npx` could not reach the registry on first sync | Run `npx -y rea-agents@latest --version` in the same environment; set `failOnStartupError: true` to surface the next failure |
 | Tools appear, calls time out | Default 60 s per-call budget | Raise `toolCallTimeoutMs` |
 | You need a fixed engine | `@latest` drifts with every release | Pin `rea-agents@x.y.z` in `args` |
+| The tool count or cost does not match this README | You are on a different engine release — `@latest` moves | Run `npx -y rea-agents@latest --version`, then toggle the switch to reload the row |
 
 If you added `dsh-rea` to a profile as a plain dependency rather than through `dsh plugin add`, the
 bundle is never composed: the profile's `dsh.profile.bundles` list is what selects it.
@@ -186,17 +220,18 @@ reaches a model is the tool results, under your own provider's data policy.
 <summary><strong>What happens to a running call when I turn the switch off?</strong></summary>
 
 The row is withdrawn, the child process is disposed and the call is cancelled. Later requests are
-~200K tokens lighter. With HMR on (the Desktop and Web default) no restart is needed; without HMR
+~80K tokens lighter. With HMR on (the Desktop and Web default) no restart is needed; without HMR
 the change applies on the next start.
 
 </details>
 
 <details>
-<summary><strong>Why did the tool count change from 207 to 255?</strong></summary>
+<summary><strong>Why did the tool count change from 207 to 263?</strong></summary>
 
-The schema count follows the engine, not this package. `rea-agents@6.9.0` serves 255 tools; the
-[bundle patch](./cordis.patch.yml) tracks `@latest`, so the number moves when REA ships. Pin a
-version if you need it stable.
+The schema count follows the engine, not this package. `rea-agents@6.10.1` serves 263 tools, up from
+255 at 6.9.0 and 207 at 6.5.0; the [bundle patch](./cordis.patch.yml) tracks `@latest`, so the number
+moves when REA ships — and so does the tool-definition cost. Pin a version if you need it stable,
+or read [Staying on the newest engine](#staying-on-the-newest-engine) to follow releases on purpose.
 
 </details>
 

@@ -4,6 +4,34 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The tool-definition cost was overstated by roughly 2.5×. Both READMEs priced the raw `tools/list`
+  response, but at 6.9.0 that response is 4.44 MB of JSON of which 4.09 MB is per-tool
+  `outputSchema` — a field the harness never forwards to the model. Only `name`, `description` and
+  `parameters` travel, and the harness prices those at `ceil(characters / 4)`, which puts 6.9.0 at
+  ~82K tokens rather than the ~200K+ the docs claimed. The ~200K figure was measured at 6.5.0 and
+  had been carried forward onto 6.9.0.
+- The READMEs' history of tool counts (`207`, `255`) and raw response sizes (`2.94 MB`, `4.44 MB`)
+  mixed two different things — tool counts that follow the engine, and JSON sizes that include
+  `outputSchema`. The cost section now states which fields it measures.
+
+### Changed
+
+- Documentation and both locale cards measure `rea-agents@6.10.1`: 263 tools, ~319K characters of
+  harness-visible schema, ~80K tokens. The banner and the how-it-connects figure were re-rendered
+  with the new numbers.
+- The engine badge reads `rea-agents@latest` instead of a pinned release, because that is what the
+  bundle actually requests.
+- The pinned-version example in the `cordis.patch.yml` comment, in both READMEs and in the
+  troubleshooting table moved from 6.9.0 to 6.10.1.
+- A new "Staying on the newest engine" section explains that the bundle requests `@latest`, that the
+  engine is resolved when the bridge row starts (not at install time), that a running child keeps
+  the version it started with until the row is disposed, and that toggling the switch is therefore
+  what moves an open session onto a newer release.
+
 ## [0.2.0] - 2026-11-19
 
 ### Added
