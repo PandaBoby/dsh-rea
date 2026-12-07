@@ -1,6 +1,6 @@
 {
   "name": "@panda-boby/dsh-rea",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Mounts the REA (Reverse Engineer Anything) MCP server as the `rea` tool namespace in every session, with one switch in the Plugins page. Ships no engine and no tool code of its own: it only declares the connection, and the newest rea-agents release is fetched by npx when the switch is on.",
   "icon": "icon.svg",
   "type": "module",
@@ -18,8 +18,8 @@
     "README.zh.md",
     "CHANGELOG.md",
     "LICENSE",
-    "docs/assets/banner.png",
-    "docs/assets/how-it-connects.png"
+    "docs/assets/banner-2026.jpg",
+    "docs/assets/how-it-connects-2026.jpg"
   ],
   "scripts": {
     "validate": "node scripts/validate.mjs"

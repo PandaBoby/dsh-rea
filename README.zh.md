@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/assets/banner.png" width="1000" alt="dsh-rea：274 个逆向工具藏在一个开关后面" />
+<img src="./docs/assets/banner-2026.jpg" width="1000" alt="dsh-rea：274 个逆向工具藏在一个开关后面" />
 
 # dsh-rea
 
@@ -21,7 +21,7 @@ Engineer Anything）的 MCP 服务器挂载成 `rea` 工具命名空间。调查
 
 <br />
 
-<img src="./docs/assets/how-it-connects.png" width="1000" alt="插件页开关、rea-mcp 桥接行与 rea 工具命名空间之间的链路" />
+<img src="./docs/assets/how-it-connects-2026.jpg" width="1000" alt="插件页开关、rea-mcp 桥接行与 rea 工具命名空间之间的链路" />
 
 <sub>插件页上挂着 dsh-rea 卡片，卡片组装出 rea-mcp 桥接行，桥接行才是把 rea 命名空间带进会话的那一环。</sub>
 

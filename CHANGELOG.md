@@ -4,6 +4,32 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4] - 2026-12-07
+
+### Changed
+
+- Redesigned the mark and both README figures. The old icon — a chip outline around a magnifier —
+  described neither reverse engineering nor this package: the magnifier says "search", and the chip
+  is generic hardware. The new mark is the product promise itself, a toggle, and it holds up at
+  16 px because it is two shapes and a knob rather than a woven outline.
+- The banner and the connection figure are now drawn by an image model
+  (`gpt-image-2.6-sunburst`) instead of hand-authored SVG. Hand-drawing the artwork set a ceiling on
+  how good these could look; the generated plates type every label correctly, including the
+  monospace rows, and carry lighting and depth that the SVG could not.
+- Both plates ship as JPEG rather than PNG. Palette quantization was tried first and rejected: on
+  these dark gradients it produced visible banding around the toggle's glow, so the 256-colour files
+  were thrown away rather than shipped. JPEG at q88/q90 keeps the gradient clean at a fraction of
+  the size — the package went from 1.4 MB back down to 178 kB.
+- The figures use new filenames (`banner-2026`, `how-it-connects-2026`). GitHub serves README images
+  through a cache keyed by URL, so replacing the bytes behind `banner.png` left the old artwork on
+  the repository page for an hour; a new path is what actually invalidates it.
+
+### Note
+
+- The mark is kept twice: `docs/assets/brand/app-icon.png` for raster contexts, and `icon.svg`
+  redrawn by hand at the same proportions so the plugin card keeps a vector icon and `npm run
+  validate` keeps a real SVG to check.
+
 ## [0.2.3] - 2026-12-07
 
 ### Changed
@@ -146,6 +172,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   switch the whole `rea` tool namespace on and off.
 - Locale cards for `en` and `zh`, and a custom icon.
 
+[0.2.4]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.0...v0.2.1

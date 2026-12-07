@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/assets/banner.png" width="1000" alt="dsh-rea — 274 reverse-engineering tools behind one switch" />
+<img src="./docs/assets/banner-2026.jpg" width="1000" alt="dsh-rea — 274 reverse-engineering tools behind one switch" />
 
 # dsh-rea
 
@@ -22,7 +22,7 @@ investigating an app, and off the moment you are done.
 
 <br />
 
-<img src="./docs/assets/how-it-connects.png" width="1000" alt="The Plugins-page switch, the rea-mcp bridge row and the rea tool namespace" />
+<img src="./docs/assets/how-it-connects-2026.jpg" width="1000" alt="The Plugins-page switch, the rea-mcp bridge row and the rea tool namespace" />
 
 <sub>The Plugins page carries the dsh-rea card, the card composes the rea-mcp bridge row, and the row is what brings the rea namespace into a session.</sub>
 
