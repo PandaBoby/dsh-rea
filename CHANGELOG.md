@@ -4,6 +4,37 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-11-30
+
+### Changed
+
+- Documentation and both locale cards measure `rea-agents@7.0.0`: 274 tools, ~378K characters of
+  harness-visible schema, ~94K tokens — up from 263 tools and ~80K tokens at 6.10.1. The banner and
+  the how-it-connects figure were re-rendered with the new numbers.
+- The pinned-version example in the `cordis.patch.yml` comment, in both READMEs and in the
+  troubleshooting table moved from 6.10.1 to 7.0.0.
+- The cost section now states that the engine stopped advertising `outputSchema` by default in
+  6.10, so the ~4 MB gap between the raw `tools/list` response and what the model sees cannot
+  reappear unless someone sets `REA_MCP_OUTPUT_SCHEMA_PROFILE=compact`.
+
+### Added
+
+- An "Upgrading across REA 7.0" section: 7.0.0 reads only `evidence_format: 2` and rejects Evidence
+  saved by 6.x, collapses `subject.digest`/`format`/`architecture` into `subject.identity`, and
+  requires 6.7-era artifact summaries to be recreated before `compare_artifacts`. Fresh sessions
+  need no action; anyone keeping analysis data between sessions should pin `rea-agents@6.10.1`
+  until they migrate.
+- A troubleshooting row for the `evidence_format` rejection, and a pointer from the tool-count FAQ
+  to that section.
+- Both locale cards now say that a release can move REA's own on-disk data format, not just the
+  engine and the tool list.
+
+### Note
+
+- No connection config changed: `rea mcp` and `rea --mcp` both still initialize under the harness's
+  `npx -y rea-agents@latest mcp` row, and the Node requirement is unchanged at
+  `^22.23.4 || ^24.22.1 || >=26.12.1`.
+
 ## [0.2.1] - 2026-11-29
 
 ### Fixed
@@ -94,6 +125,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   switch the whole `rea` tool namespace on and off.
 - Locale cards for `en` and `zh`, and a custom icon.
 
+[0.2.2]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/PandaBoby/dsh-rea/releases/tag/v0.2.0
 [0.1.1]: https://github.com/PandaBoby/dsh-rea/compare/v0.1.0...v0.1.1

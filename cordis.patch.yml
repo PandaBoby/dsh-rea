@@ -14,7 +14,10 @@
 # starts, so a new REA release arrives on the next switch-on that re-syncs tools
 # (a running child keeps the version it started with until the row is disposed).
 # That is also why the tool count and its context cost are not pinned here: at
-# rea-agents 6.10.1 it is 263 tools and roughly 80K tokens of tool definitions.
+# rea-agents 7.0.0 it is 274 tools and roughly 94K tokens of tool definitions.
+# Note that a major REA bump can change the engine's own on-disk format: 7.0.0
+# reads only evidence_format 2 and rejects Evidence saved by 6.x, so anyone who
+# keeps analysis data across sessions should pin 6.10.1 until they migrate.
 # Note that `npx` needs Node ^22.23.4 || ^24.22.1 || >=26.12.1 once the engine is
 # 6.8.0 or newer; on an older runtime the server prints the requirement and exits
 # with no tools registered.
@@ -24,7 +27,7 @@
 #       serverName: rea
 #       transport: stdio
 #       command: npx
-#       args: ["-y", "rea-agents@6.10.1", "mcp"]  # pin a version instead of @latest
+#       args: ["-y", "rea-agents@7.0.0", "mcp"]   # pin a version instead of @latest
 #       toolCallTimeoutMs: 600000                 # long decompilation calls
 #       failOnStartupError: false
 - insert:

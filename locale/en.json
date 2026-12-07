@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "REA reverse-engineering tools (dsh-rea)",
-    "description": "Mounts the REA (Reverse Engineer Anything) MCP server as the `rea` tool namespace: 263 analysis tools for binaries, firmware, Electron/JavaScript, browsers and managed runtimes. Their schemas cost roughly 80K tokens of context in every request, so keep this off outside reverse-engineering sessions. One switch turns it on, and npx runs rea-agents@latest, so the engine — and the tool list — moves with each REA release."
+    "description": "Mounts the REA (Reverse Engineer Anything) MCP server as the `rea` tool namespace: 274 analysis tools for binaries, firmware, Electron/JavaScript, browsers and managed runtimes. Their schemas cost roughly 94K tokens of context in every request, so keep this off outside reverse-engineering sessions. One switch turns it on, and npx runs rea-agents@latest, so the engine, the tool list and REA's own on-disk data format move with each release."
   }
 }
