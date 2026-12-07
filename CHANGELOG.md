@@ -4,6 +4,27 @@ All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-07
+
+### Changed
+
+- Both READMEs were restructured to follow the layout of the upstream
+  [REA README](https://github.com/morluto/rea): logo and headline first, one-sentence positioning,
+  a `flat-square` badge row, the language switch as a `<sub>` line, and a hero figure with a `<sub>`
+  caption — all inside one centered block. The long table-of-contents line is gone; the hero art is
+  now the navigation. New `What it does` / `What it is not` sections state the scope before the
+  install steps, matching upstream's `What REA does` before `Get started`.
+- The banner is now an AI-generated plate (`docs/assets/banner-bg.png`, drawn with
+  `gpt-image-2.6-sunburst`) with the type and chips layered on as vector in `banner.svg`. The
+  background stays editable and the numbers on it remain exact, which matters because the tool count
+  and token cost move with every REA release.
+
+### Fixed
+
+- `package.json` `files` listed `docs/assets/*`, which swept the 820 kB background plate into the
+  published tarball even though only the rendered PNGs are needed. The two shipped images are now
+  listed explicitly, taking the package from 1.4 MB to 621 kB.
+
 ## [0.2.2] - 2026-11-30
 
 ### Changed
@@ -125,6 +146,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   switch the whole `rea` tool namespace on and off.
 - Locale cards for `en` and `zh`, and a custom icon.
 
+[0.2.3]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/PandaBoby/dsh-rea/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/PandaBoby/dsh-rea/releases/tag/v0.2.0

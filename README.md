@@ -1,47 +1,57 @@
 <div align="center">
 
-[中文](./README.zh.md) · **English**
-
-<img src="./docs/assets/banner.png" width="880" alt="dsh-rea — 274 reverse-engineering tools behind one switch" />
+<img src="./docs/assets/banner.png" width="1000" alt="dsh-rea — 274 reverse-engineering tools behind one switch" />
 
 # dsh-rea
 
-### 274 reverse-engineering tools behind one switch.
+**274 reverse-engineering tools behind one switch.**
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin bundle that mounts the
-**REA (Reverse Engineer Anything)** MCP server as the `rea` tool namespace — on while you are
-investigating, off the moment you are done.
+REA (Reverse Engineer Anything) MCP server as the `rea` tool namespace. Turn it on while you are
+investigating an app, and off the moment you are done.
 
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![npm](https://img.shields.io/npm/v/@panda-boby%2Fdsh-rea?color=cb3837&label=npm)](https://www.npmjs.com/package/@panda-boby/dsh-rea)
-![node](https://img.shields.io/badge/node-%5E22.23.4%20%7C%7C%20%5E24.22.1%20%7C%7C%20%3E%3D26.12.1-informational)
-![validate](https://github.com/PandaBoby/dsh-rea/actions/workflows/validate.yml/badge.svg)
-[![engine](https://img.shields.io/badge/engine-rea--agents%40latest-5c4ee5)](https://www.npmjs.com/package/rea-agents)
+[![npm](https://img.shields.io/npm/v/@panda-boby%2Fdsh-rea?color=cb3837&label=npm&style=flat-square)](https://www.npmjs.com/package/@panda-boby/dsh-rea)
+[![license: MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](./LICENSE)
+[![node](https://img.shields.io/badge/node-%5E22.23.4%20%7C%7C%20%5E24.22.1%20%7C%7C%20%3E%3D26.12.1-339933?style=flat-square)](https://nodejs.org)
+[![validate](https://github.com/PandaBoby/dsh-rea/actions/workflows/validate.yml/badge.svg?style=flat-square)](https://github.com/PandaBoby/dsh-rea/actions/workflows/validate.yml)
+[![engine](https://img.shields.io/badge/engine-rea--agents%40latest-5c4ee5?style=flat-square)](https://www.npmjs.com/package/rea-agents)
 
-[Quick start](#quick-start) · [Cost](#cost) · [Staying on the newest engine](#staying-on-the-newest-engine) · [Upgrading across REA 7.0](#upgrading-across-rea-70) · [Why a bundle](#why-a-bundle) · [Requirements](#requirements) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Development](#development)
+<sub>**English** · [简体中文](./README.zh.md)</sub>
 
 <code>dsh plugin --profile desktop add @panda-boby/dsh-rea</code>
 
+<br />
+
+<img src="./docs/assets/how-it-connects.png" width="1000" alt="The Plugins-page switch, the rea-mcp bridge row and the rea tool namespace" />
+
+<sub>The Plugins page carries the dsh-rea card, the card composes the rea-mcp bridge row, and the row is what brings the rea namespace into a session.</sub>
+
 </div>
+
+## What it does
+
+Turn the switch on and the session gains `mcp__rea__*` tools for inspecting native binaries,
+firmware, Electron and JavaScript apps, websites and managed runtimes. Ask about a feature you want
+to understand, and the agent can look inside the shipped artifact, explain how it works, and show
+the evidence behind each conclusion.
+
+Turn the switch off and the namespace disappears, along with the tool schemas it costs you on every
+request.
+
+## What it is not
+
+- **Not the engine.** No analysis code, no model code, no tool implementations. Every tool comes
+  from the [`rea-agents`](https://www.npmjs.com/package/rea-agents) npm package at run time.
+- **Not a fork.** The connection is one `@deepseek-ai/dsh-mcp-client` row pointed at
+  `npx -y rea-agents@latest mcp`. What this package adds is packaging: a bundle, so the Plugins page
+  can show it as a switch you can click.
 
 > [!IMPORTANT]
 > While the switch is on, all 274 REA tool schemas travel in **every** request — roughly 94K tokens
 > of context at `rea-agents@7.0.0`. That is the whole point of the switch: turn it off when the
 > investigation ends.
 
-**What it is** — one MCP bridge row, packaged so the Plugins page can show it as a card.
-**What it is not** — no analysis engine, no tool implementation, no model code. Every REA tool comes
-from the `rea-agents` npm package at run time.
-
-<div align="center">
-<img src="./docs/assets/how-it-connects.png" width="860" alt="The Plugins-page switch, the rea-mcp bridge row and the rea tool namespace" />
-</div>
-
-Three artefacts, one chain: the Plugins page carries the **dsh-rea** card, the card composes the
-**rea-mcp** bridge row, and the row is what brings the **`rea`** namespace into a session — with
-274 tool schemas attached while it is on, and none while it is off.
-
-## Quick start
+## Get started
 
 ### 1. Install
 
@@ -57,9 +67,9 @@ Or straight from GitHub:
 dsh plugin --profile desktop add github:PandaBoby/dsh-rea
 ```
 
-`--profile` names the profile to change (`desktop`, `web`, …). The install also selects the
-bundle, so the `rea` tools appear right away. Working on this package itself? Install from your
-checkout instead:
+`--profile` names the profile to change (`desktop`, `web`, …). The install also selects the bundle,
+so the `rea` tools appear right away. Working on this package itself? Install from your checkout
+instead:
 
 ```sh
 dsh plugin --profile desktop add /absolute/path/to/dsh-rea

@@ -1,43 +1,51 @@
 <div align="center">
 
-**简体中文** · [English](./README.md)
-
-<img src="./docs/assets/banner.png" width="880" alt="dsh-rea：274 个逆向工具藏在一个开关后面" />
+<img src="./docs/assets/banner.png" width="1000" alt="dsh-rea：274 个逆向工具藏在一个开关后面" />
 
 # dsh-rea
 
-### 274 个逆向工具，藏在一个开关后面。
+**274 个逆向工具，藏在一个开关后面。**
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的插件包，把
-**REA（Reverse Engineer Anything）** 的 MCP 服务器挂载成 `rea` 工具命名空间——
-调查时打开，查完就关。
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的插件包，把 REA（Reverse
+Engineer Anything）的 MCP 服务器挂载成 `rea` 工具命名空间。调查某个应用时打开，查完立刻关掉。
 
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![npm](https://img.shields.io/npm/v/@panda-boby%2Fdsh-rea?color=cb3837&label=npm)](https://www.npmjs.com/package/@panda-boby/dsh-rea)
-![node](https://img.shields.io/badge/node-%5E22.23.4%20%7C%7C%20%5E24.22.1%20%7C%7C%20%3E%3D26.12.1-informational)
-![validate](https://github.com/PandaBoby/dsh-rea/actions/workflows/validate.yml/badge.svg)
-[![engine](https://img.shields.io/badge/engine-rea--agents%40latest-5c4ee5)](https://www.npmjs.com/package/rea-agents)
+[![npm](https://img.shields.io/npm/v/@panda-boby%2Fdsh-rea?color=cb3837&label=npm&style=flat-square)](https://www.npmjs.com/package/@panda-boby/dsh-rea)
+[![license: MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](./LICENSE)
+[![node](https://img.shields.io/badge/node-%5E22.23.4%20%7C%7C%20%5E24.22.1%20%7C%7C%20%3E%3D26.12.1-339933?style=flat-square)](https://nodejs.org)
+[![validate](https://github.com/PandaBoby/dsh-rea/actions/workflows/validate.yml/badge.svg?style=flat-square)](https://github.com/PandaBoby/dsh-rea/actions/workflows/validate.yml)
+[![engine](https://img.shields.io/badge/engine-rea--agents%40latest-5c4ee5?style=flat-square)](https://www.npmjs.com/package/rea-agents)
 
-[快速开始](#快速开始) · [成本](#成本) · [跟随最新引擎](#跟随最新引擎) · [跨 REA 7.0 升级](#跨-rea-70-升级) · [为什么做成 bundle](#为什么做成-bundle) · [运行要求](#运行要求) · [配置](#配置) · [排错](#排错) · [常见问题](#常见问题) · [开发](#开发)
+<sub>**简体中文** · [English](./README.md)</sub>
 
 <code>dsh plugin --profile desktop add @panda-boby/dsh-rea</code>
 
+<br />
+
+<img src="./docs/assets/how-it-connects.png" width="1000" alt="插件页开关、rea-mcp 桥接行与 rea 工具命名空间之间的链路" />
+
+<sub>插件页上挂着 dsh-rea 卡片，卡片组装出 rea-mcp 桥接行，桥接行才是把 rea 命名空间带进会话的那一环。</sub>
+
 </div>
+
+## 它做什么
+
+打开开关，会话里就多出 `mcp__rea__*` 这类工具，可以检查原生二进制、固件、Electron 与 JavaScript
+应用、网站以及托管运行时。你想弄清某个功能怎么实现的，让 agent 钻进已发布的产物里去看，解释它
+的机制，并给出每条结论背后的证据。
+
+关掉开关，命名空间随之消失，它每次请求占用的工具 schema 也一并消失。
+
+## 它不是什么
+
+- **不是引擎。** 不含分析代码、模型代码和任何工具实现。所有工具都在运行时来自
+  [`rea-agents`](https://www.npmjs.com/package/rea-agents) 这个 npm 包。
+- **不是分叉。** 连接本体就是一行 `@deepseek-ai/dsh-mcp-client`，指向
+  `npx -y rea-agents@latest mcp`。这个包加的是包装：做成 bundle，插件页才能把它显示成一个能点
+  的开关。
 
 > [!IMPORTANT]
 > 开关打开期间，274 个 REA 工具 schema 会跟着**每一次**请求发送——在 `rea-agents@7.0.0` 上约
 > 94K tokens 上下文。这正是开关存在的理由：调查结束就关掉。
-
-**它是什么** —— 一行 MCP 桥接配置，被包装成 bundle，才能出现在插件页变成卡片和开关。
-**它不是什么** —— 不含分析引擎、工具实现或模型代码。所有 REA 工具都在运行时从 `rea-agents`
-包中发现。
-
-<div align="center">
-<img src="./docs/assets/how-it-connects.png" width="860" alt="插件页开关、rea-mcp 桥接行与 rea 工具命名空间之间的链路" />
-</div>
-
-三件东西串成一条链：插件页上挂着 **dsh-rea** 卡片，卡片组装出 **rea-mcp** 桥接行，桥接行才是把
-**`rea`** 命名空间带进会话的东西——开着时带 274 个工具 schema，关掉时一个都不带。
 
 ## 快速开始
 
